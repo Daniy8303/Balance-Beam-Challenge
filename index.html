@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Beam Balance Challenge</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      max-width: 600px;
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    h3 {
+      margin-top: 20px;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+    input[type="range"] {
+      width: 250px;
+    }
+    #result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 1.2em;
+      text-align: center;
+    }
+    .section {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 5px;
+    }
+
+    /* Beam Styles */
+    #beamContainer {
+      width: 100%;
+      height: 50px;
+      position: relative;
+      margin: 30px 0;
+      perspective: 500px;
+    }
+
+    #beam {
+      width: 300px;
+      height: 15px;
+      background-color: #555;
+      margin: 0 auto;
+      transform-origin: center center;
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Can You Balance the Beam?</h1>
+
+  <div id="beamContainer">
+    <div id="beam"></div>
+  </div>
+
+  <div class="section">
+    <h3>Left Side</h3>
+    <label>Weight:
+      <input type="range" id="leftWeight" min="1" max="10" value="5" oninput="calculateBalance()">
+    </label>
+    <label>Distance from pivot:
+      <input type="range" id="leftDistance" min="1" max="10" value="5" oninput="calculateBalance()">
+    </label>
+  </div>
+
+  <div class="section">
+    <h3>Right Side</h3>
+    <label>Weight:
+      <input type="range" id="rightWeight" min="1" max="10" value="5" oninput="calculateBalance()">
+    </label>
+    <label>Distance from pivot:
+      <input type="range" id="rightDistance" min="1" max="10" value="5" oninput="calculateBalance()">
+    </label>
+  </div>
+
+  <p id="result">Move the sliders to test balance.</p>
+
+  <script>
+    function calculateBalance() {
+      let lw = Number(document.getElementById("leftWeight").value);
+      let ld = Number(document.getElementById("leftDistance").value);
+      let rw = Number(document.getElementById("rightWeight").value);
+      let rd = Number(document.getElementById("rightDistance").value);
+
+      let leftTorque = lw * ld;
+      let rightTorque = rw * rd;
+
+      // Update text result
+      if (leftTorque === rightTorque) {
+        document.getElementById("result").innerText =
+          "Balanced! Left torque = " + leftTorque + ", Right torque = " + rightTorque;
+      } else {
+        document.getElementById("result").innerText =
+          "Not balanced. Left torque = " + leftTorque + ", Right torque = " + rightTorque;
+      }
+
+      // Update beam visual
+      let beam = document.getElementById("beam");
+      let maxAngle = 20; // max tilt in degrees
+      let torqueDiff = leftTorque - rightTorque;
+
+      // Proportional tilt
+      let angle = (torqueDiff / 50) * maxAngle;
+      if(angle > maxAngle) angle = maxAngle;
+      if(angle < -maxAngle) angle = -maxAngle;
+
+      beam.style.transform = "rotate(" + angle + "deg)";
+    }
+
+    // Run once when the page loads
+    calculateBalance();
+  </script>
+
+</body>
+</html>
+
+
+
